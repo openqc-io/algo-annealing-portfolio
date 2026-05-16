@@ -1,0 +1,96 @@
+{
+  "slug": "annealing-portfolio",
+  "name": "Portfolio Optimization (Annealing)",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Solve Markowitz mean-variance portfolio selection for 4 assets via QUBO encoding on the annealing solver. Compare with QAOA-portfolio to evaluate gate vs annealing paradigm tradeoffs.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "finance"
+  ],
+  "techniques": [
+    "annealing"
+  ],
+  "difficulty": "intermediate",
+  "computation_model": "annealing",
+  "algorithm_type": "annealing",
+  "qubit_count": 4,
+  "min_qubits": 4,
+  "recommended_backends": [
+    "vortex-annealing-sim"
+  ],
+  "tags": [
+    "finance",
+    "optimization",
+    "annealing",
+    "portfolio",
+    "qubo"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "returns",
+      "covariance"
+    ],
+    "properties": {
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Expected returns per asset"
+      },
+      "covariance": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "description": "Covariance matrix"
+      },
+      "risk_factor": {
+        "type": "number",
+        "description": "Risk aversion factor (default 0.5)"
+      },
+      "budget": {
+        "type": "integer",
+        "description": "Max assets to select (default 2)"
+      },
+      "num_reads": {
+        "type": "number",
+        "description": "Annealing samples (default 1000)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "selected_assets": {
+        "type": "array"
+      },
+      "expected_return": {
+        "type": "number"
+      },
+      "portfolio_risk": {
+        "type": "number"
+      },
+      "best_energy": {
+        "type": "number"
+      }
+    }
+  },
+  "template_path": "template.py",
+  "status": "available",
+  "metadata": {
+    "year_introduced": null,
+    "source": "ported from in-image builtin",
+    "academic_intro": "Can quantum annealing optimize investment portfolios? This template encodes Markowitz mean-variance optimization as a QUBO problem \u2014 the same framework used by quantitative finance teams.",
+    "expected_takeaway": "You will see how annealing finds optimal asset allocations by minimizing risk-adjusted returns, and can compare against the QAOA gate-based approach."
+  }
+}
