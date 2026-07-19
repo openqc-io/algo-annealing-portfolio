@@ -41,3 +41,31 @@ class AlgorithmTemplate:
             "best_energy": result.get("best_energy"),
             "total_reads": result.get("total_reads", 0),
         }
+
+
+# ── helpers restored from the retired in-image builtin registry (18187b8^) ──
+
+
+def _portfolio_to_qubo(
+    returns: list[float],
+    covariance: list[list[float]],
+    risk_factor: float = 0.5,
+    budget: int = 2,
+) -> dict[str, float]:
+    """Convert Markowitz portfolio selection to QUBO.
+
+    Objective: maximize returns - risk_factor * risk, subject to budget constraint.
+    Variables: x_i = 1 if asset i is selected.
+    """
+    n = len(returns)
+    qubo: dict[str, float] = {}
+    lam = 10.0  # budget penalty
+
+    for i in range(n):
+        ki = f"({i},{i})"
+        # Linear: -return + risk_factor * cov[i][i] + budget penalty
+        qubo[ki] = qubo.get(ki, 0.0) - returns[i] + risk_factor * covariance[i][i] + lam * (1 - 2 * budget)
+        for j in range(i + 1, n):
+            kij = f"({i},{j})"
+            qubo[kij] = qubo.get(kij, 0.0) + risk_factor * 2 * covariance[i][j] + 2 * lam
+    return qubo
